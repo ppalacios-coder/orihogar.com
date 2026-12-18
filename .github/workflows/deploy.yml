@@ -24,11 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Antes de conectar el dominio: sitio en /orihogar.com/.
-      # Al conectar www.orihogar.com, crear la variable de repositorio CUSTOM_DOMAIN=true.
+      # El sitio se sirve en https://www.orihogar.com (raíz del dominio).
       - run: npm run build
         env:
-          BASE: ${{ vars.CUSTOM_DOMAIN == 'true' && '/' || '/orihogar.com/' }}
+          BASE: /
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

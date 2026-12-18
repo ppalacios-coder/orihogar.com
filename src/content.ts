@@ -12,7 +12,7 @@ export const sitio = {
 export const contacto = {
   whatsapp: "50248289852", // solo dígitos, con código de país
   whatsappVisible: "+502 4828 9852",
-  correo: "hola@orihogar.com",
+  correo: "", // vacío = no se muestra correo en el sitio
   instagram: "https://instagram.com/origuatemala",
   facebook: "", // vacío hasta renombrar la página de Sirius
 };

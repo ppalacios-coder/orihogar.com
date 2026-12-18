@@ -25,7 +25,7 @@ const ldjson = {
   logo: sitio.url + "/icon-512.png",
   description: sitio.descripcion,
   telephone: contacto.whatsappVisible,
-  email: contacto.correo,
+  ...(contacto.correo ? { email: contacto.correo } : {}),
   areaServed: zonas.map((z) => ({ "@type": "Place", name: `${z}, Guatemala` })),
   address: { "@type": "PostalAddress", addressLocality: "Ciudad de Guatemala", addressCountry: "GT" },
   sameAs: [contacto.instagram, contacto.facebook].filter(Boolean),
@@ -350,7 +350,7 @@ const ldjson = {
       <div class="foot__col">
         <span class="foot__lbl">Contacto</span>
         <a href={wa()} target="_blank" rel="noopener">WhatsApp {contacto.whatsappVisible}</a>
-        <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+        {contacto.correo && <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>}
       </div>
       <div class="foot__col">
         <span class="foot__lbl">Cobertura</span>
