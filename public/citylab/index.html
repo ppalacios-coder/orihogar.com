@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CityLab · Urban Dynamics — Guatemala City real estate map</title>
+  <meta name="description" content="CityLab: Urban Dynamics. An interactive map of Guatemala City for real estate, with municipio and zona boundaries, roads, schools, universities, hospitals, malls and transit.">
+  <style>
+    :root {
+      --black: #000;
+      --white: #fff;
+      --red: #d7261e;
+      --gray: #f2f2f2;
+      --mid: #6b6b6b;
+      --line: #e2e2e2;
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+      color: var(--black);
+      background: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--black); text-decoration-color: var(--red); text-underline-offset: 3px; }
+    a:hover { color: var(--red); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    header { padding: 40px 0 28px; border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+    .logo { display: block; width: min(360px, 70vw); height: auto; }
+    .intro { margin: 0; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+    .intro strong { color: var(--red); font-weight: 700; }
+
+    .hero { background: var(--gray); border-bottom: 1px solid var(--line); }
+    .hero iframe { display: block; width: 100%; height: 80vh; min-height: 420px; border: 0; }
+    .hero-bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; font-size: 13px; color: var(--mid); }
+
+    main section { padding: 56px 0; }
+    h2 {
+      margin: 0 0 24px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700;
+    }
+    h2::before { content: ""; display: inline-block; width: 24px; height: 3px; background: var(--red); vertical-align: middle; margin-right: 12px; }
+    .layers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; padding: 1px; }
+    .layers li { background: var(--white); padding: 20px; box-shadow: 0 0 0 1px var(--line); }
+    .layers b { display: block; font-size: 17px; margin-bottom: 4px; }
+    .layers span { font-size: 14px; color: var(--mid); }
+
+    .credit { background: var(--gray); padding: 28px 0 !important; font-size: 14px; color: var(--mid); }
+    .credit p { margin: 0; }
+
+    footer { background: var(--black); color: var(--white); padding: 28px 0; font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--white); }
+    footer a:hover { color: var(--red); }
+
+    @media (max-width: 600px) {
+      header { padding: 28px 0 20px; }
+      .intro { font-size: 13px; }
+      .hero iframe { height: 70vh; min-height: 360px; }
+      main section { padding: 40px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="./" aria-label="CityLab home"><img class="logo" src="citylab-logo.png" alt="CityLab" width="1200" height="281"></a>
+      <p class="intro"><strong>Urban Dynamics</strong> · Guatemala City, mapped for real estate</p>
+    </div>
+  </header>
+
+  <div class="hero">
+    <iframe
+      src="https://ppalacios-coder.github.io/orion_world/"
+      title="CityLab interactive map of Guatemala City: municipio and zona boundaries, roads, schools, universities, hospitals, malls and transit"
+      loading="lazy"
+      allow="fullscreen"
+      allowfullscreen></iframe>
+    <div class="wrap hero-bar">
+      <span>Interactive map: pan, zoom and toggle layers.</span>
+      <a href="https://ppalacios-coder.github.io/orion_world/" target="_blank" rel="noopener">Open full screen ↗</a>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>What the layers show</h2>
+        <ul class="layers">
+          <li><b>Municipios &amp; zonas</b><span>Administrative boundaries of the metro area and Guatemala City's zonas.</span></li>
+          <li><b>Major roads</b><span>The primary road network that shapes access and travel time.</span></li>
+          <li><b>Schools</b><span>Primary and secondary schools.</span></li>
+          <li><b>Universities</b><span>Higher-education campuses.</span></li>
+          <li><b>Hospitals</b><span>Hospitals and major health facilities.</span></li>
+          <li><b>Malls</b><span>Shopping centers and retail anchors.</span></li>
+          <li><b>Transit</b><span>Public transport routes and stops.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="credit">
+      <div class="wrap">
+        <p>Data: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> and <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>CityLab · Urban Dynamics</span>
+      <a href="https://github.com/ppalacios-coder/orion_world" target="_blank" rel="noopener">Map source on GitHub ↗</a>
+    </div>
+  </footer>
+</body>
+</html>
