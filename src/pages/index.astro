@@ -1,0 +1,375 @@
+---
+import "../styles/ori.css";
+import OriMark from "../components/OriMark.astro";
+import {
+  sitio, contacto, hero, precios, mostrar, imagenes, trayectoria, zonas, problemas,
+  pilares, servicios, checklist, planes, cantera, pasos, preguntas, ctas, wa,
+} from "../content";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const asset = (p: string) => (p && p.startsWith("/") ? base + p : p);
+const ogImage = sitio.url + "/og.png";
+const numeros = zonas.filter((z) => z.startsWith("Zona ")).map((z) => z.slice(5));
+const otras = zonas.filter((z) => !z.startsWith("Zona "));
+const zonasNum = numeros.length ? `Zona${numeros.length > 1 ? "s" : ""} ${numeros.join(", ")}` : "";
+const todas = [zonasNum, ...otras].filter(Boolean);
+const zonasTexto = todas.length > 1 ? `${todas.slice(0, -1).join(", ")} y ${todas.at(-1)}` : todas.join("");
+const puntosChecklist = checklist.reduce((n, c) => n + c.items.length, 0);
+
+const ldjson = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: "ORI Hogar",
+  url: sitio.url,
+  image: ogImage,
+  logo: sitio.url + "/icon-512.png",
+  description: sitio.descripcion,
+  telephone: contacto.whatsappVisible,
+  email: contacto.correo,
+  areaServed: zonas.map((z) => ({ "@type": "Place", name: `${z}, Guatemala` })),
+  address: { "@type": "PostalAddress", addressLocality: "Ciudad de Guatemala", addressCountry: "GT" },
+  sameAs: [contacto.instagram, contacto.facebook].filter(Boolean),
+  priceRange: "Q",
+};
+---
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{sitio.titulo}</title>
+  <meta name="description" content={sitio.descripcion} />
+  <link rel="canonical" href={sitio.url + "/"} />
+  <meta name="theme-color" content="#EB4A5F" />
+  <link rel="icon" type="image/png" sizes="32x32" href={asset("/favicon-32.png")} />
+  <link rel="apple-touch-icon" href={asset("/apple-touch-icon.png")} />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:site_name" content="ORI Hogar" />
+  <meta property="og:url" content={sitio.url + "/"} />
+  <meta property="og:title" content={sitio.titulo} />
+  <meta property="og:description" content={sitio.descripcion} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={sitio.titulo} />
+  <meta name="twitter:description" content={sitio.descripcion} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(ldjson)} />
+</head>
+<body>
+<div class="ori">
+  <header class="topbar">
+    <div class="topbar__in">
+      <a class="mark" href="#top" aria-label="ORI, ir al inicio"><OriMark height={26} label="ORI" /></a>
+      <a class="btn btn--primary btn--sm" href={ctas.barra} target="_blank" rel="noopener">Agendar visita</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1 · HERO -->
+    <section class="band">
+      <div class="wrap hero">
+        <div class:list={["heroGrid", { "heroGrid--img": hero.imagen }]}>
+          <div class="stack stack--lg">
+            <span class="eyebrow">Cuidado de propiedad · Ciudad de Guatemala</span>
+            <h1>{hero.titulo}</h1>
+            <p class="lede">{hero.bajada}</p>
+            <div class="btnrow">
+              <a class="btn btn--primary" href={ctas.hero} target="_blank" rel="noopener">Agendar visita por WhatsApp</a>
+              <a class="btn btn--ghost" href="#casa-segura">Conocer Casa Segura</a>
+            </div>
+            <p class="hero__note">Respuesta el mismo día · {zonasTexto}</p>
+          </div>
+          {hero.imagen && <img class="heroImg" src={asset(hero.imagen)} alt={hero.imagenAlt} loading="eager" />}
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · EL PROBLEMA -->
+    <section class="band band--grey">
+      <div class="wrap stack stack--lg">
+        <div class="stack">
+          <span class="eyebrow">Por qué existe ORI</span>
+          <h2>Delegar el hogar no debería costarte tranquilidad.</h2>
+          <p class="lede">En Guatemala, contratar a alguien para tu casa sigue siendo un acto de fe. Estos son los {problemas.length === 5 ? "cinco" : problemas.length} problemas que escuchamos en cada primera conversación.</p>
+        </div>
+        <ul class="pains">
+          {problemas.map((t, i) => (
+            <li><span class="n">{String(i + 1).padStart(2, "0")}</span><span>{t}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 · PILARES -->
+    <section class="band">
+      <div class="wrap stack stack--lg">
+        <div class="stack">
+          <span class="eyebrow">Cómo trabaja ORI</span>
+          <h2>Tres cosas que ninguna otra empresa de mantenimiento te da.</h2>
+        </div>
+        <div class="pillars">
+          {pilares.map((p) => (
+            <div class="pillar">
+              <span class="pillar__tag">{p.tag}</span>
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+              <ul>{p.puntos.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · PRUEBA WHATSAPP -->
+    <section class="band band--grey">
+      <div class="wrap">
+        <div class="proof">
+          <div class="stack">
+            <span class="eyebrow">Antes de que toquen tu puerta</span>
+            <h2>Nunca vas a abrirle la puerta a un desconocido.</h2>
+            <p class="lede">La zona donde vivís es segura. El interior de tu casa deja de serlo en el momento en que entra alguien que nadie verificó. Por eso cada visita de ORI se confirma antes, con nombre y foto.</p>
+            <a class="btn btn--ghost" href="#como-empieza">Ver cómo empieza</a>
+          </div>
+          <div class="chat" aria-label="Ejemplo de confirmación de visita por WhatsApp">
+            <div class="chat__hd">Confirmación de visita · WhatsApp</div>
+            <div class="msg">
+              <div class="msg__who">
+                <div class="avatar">
+                  {imagenes.fotoTecnico
+                    ? <img src={asset(imagenes.fotoTecnico)} alt="Foto del técnico asignado" />
+                    : <OriMark height={14} label="Foto del técnico" />}
+                </div>
+                <div>
+                  <strong>Tu técnico asignado</strong><br />
+                  <span class="msg__sub">Especialista en electricidad</span>
+                </div>
+              </div>
+              Llega mañana entre 9:00 y 10:00 a.m. Va uniformado y con gafete ORI.
+              <span class="msg__meta">Enviado por ORI · el día anterior</span>
+            </div>
+            <div class="msg">
+              <strong>Trabajo programado</strong><br />
+              Revisión de tablero principal y verificación de consumo en reposo.
+              <span class="msg__meta">Duración estimada 2 h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · SERVICIOS -->
+    <section class="band" id="servicios">
+      <div class="wrap stack stack--lg">
+        <div class="stack">
+          <span class="eyebrow">Qué hacemos</span>
+          <h2>Ocho categorías. Un solo responsable.</h2>
+          <p class="lede">Desde cambiar una mezcladora hasta remodelar una cocina completa. No coordinás con cinco personas distintas: coordinás con ORI.</p>
+        </div>
+        <div class="svc">
+          {servicios.map((s) => (
+            <div class="svc__item">
+              <span class="svc__k" aria-hidden="true">{s.k}</span>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · INSPECCIÓN PROFUNDA -->
+    <section class="band band--warm" id="inspeccion">
+      <div class="wrap">
+        <div class="insp">
+          <div class="stack stack--lg">
+            <div class="stack">
+              <span class="eyebrow">El punto de partida</span>
+              <h2>Inspección Profunda: 66 puntos de tu casa, revisados uno por uno.</h2>
+              <p class="lede">Dos técnicos y un supervisor durante tres horas. Revisamos estructura, instalaciones y exteriores, y te entregamos un reporte digital con todo lo que encontramos, priorizado por urgencia.</p>
+              <p class="lede">La mayoría de las casas tienen entre ocho y quince hallazgos que nadie había visto. Algunos son de mil quetzales hoy o de veinte mil en dos años.</p>
+            </div>
+            <div class="priceline">
+              <span><b>{precios.inspeccion}</b></span>
+              <span>Casa completa · 2 técnicos + supervisor · 3 h · reporte digital</span>
+            </div>
+            <div class="priceline">
+              <span><b>{precios.express}</b></span>
+              <span>Diagnóstico exprés · eléctrico o hidráulico · 1 técnico · 1 h</span>
+            </div>
+            <a class="btn btn--primary" href={ctas.inspeccion} target="_blank" rel="noopener">Solicitar inspección</a>
+          </div>
+
+          <div class="sheet" role="img" aria-label="Extracto del checklist de inspección de ORI con puntos de revisión de exterior, electricidad y fontanería">
+            <div class="sheet__hd"><span>Checklist de inspección</span><span>66 puntos</span></div>
+            {checklist.map((c) => (
+              <Fragment>
+                <div class="sheet__cat">{c.cat}</div>
+                {c.items.map((it) => (
+                  <div class="sheet__row"><span>{it}</span><span class="sheet__ok">REVISADO</span></div>
+                ))}
+              </Fragment>
+            ))}
+            <div class="sheet__more">+ {66 - puntosChecklist} puntos más en información general, interiores, techos, aire acondicionado y seguridad</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · CASA SEGURA -->
+    <section class="band" id="casa-segura">
+      <div class="wrap stack stack--lg">
+        <div class="stack">
+          <span class="eyebrow">Membresía</span>
+          <h2>Casa Segura: mantenimiento que se adelanta a la falla.</h2>
+          <p class="lede">Visitas preventivas programadas, prioridad de atención y precio preferencial en cualquier servicio adicional. Sin contrato y sin permanencia: si en algún momento no te sirve, lo dejás.</p>
+        </div>
+        <div class="plans">
+          {planes.map((p) => (
+            <div class="plan">
+              <div class="plan__head">
+                <h3 class="plan__name">{p.nombre}</h3>
+                <span class="plan__price">{p.precio}<span class="sr-only"> al mes</span></span>
+                {p.usd && mostrar.usd && <span class="plan__usd">{p.usd} / mes</span>}
+                <span class="plan__freq">{p.frecuencia}</span>
+              </div>
+              {p.incluyeAnterior && <span class="plan__more">Todo lo anterior, más</span>}
+              <ul class="plan__feats">{p.incluye.map((f) => <li>{f}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <a class="btn btn--primary" href={ctas.casaSegura} target="_blank" rel="noopener">Quiero Casa Segura</a>
+      </div>
+    </section>
+
+    <!-- 8 · CANTERA -->
+    {mostrar.cantera && (
+      <section class="band band--grey" id="cantera">
+        <div class="wrap">
+          <div class="cantera">
+            <div class="stack stack--lg">
+              <div class="stack">
+                <span class="eyebrow">La Cantera ORI</span>
+                <h2>Formamos a los técnicos que otros no saben dónde buscar.</h2>
+                {cantera.parrafos.map((t) => <p class="lede">{t}</p>)}
+              </div>
+            </div>
+            <div>
+              {imagenes.cantera && <img class="secImg" src={asset(imagenes.cantera)} alt="Técnico de ORI trabajando en casa de un cliente" loading="lazy" />}
+              <div class="flow">
+                {cantera.flujo.map(([b, s]) => <div><b>{b}</b><span>{s}</span></div>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 8b · TRAYECTORIA (apagada hasta verificar cifras) -->
+    {mostrar.trayectoria && (
+      <section class="band">
+        <div class="wrap wrap--tight stack">
+          <span class="eyebrow">Trayectoria</span>
+          <div class="stats">
+            <div class="stat"><b>{trayectoria.anios}</b><span>Años</span></div>
+            <div class="stat"><b>{trayectoria.clientes}</b><span>Clientes</span></div>
+            <div class="stat"><b>{trayectoria.proyectos}</b><span>En proyectos</span></div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- 9 · COBERTURA -->
+    <section class="band" id="cobertura">
+      <div class="wrap wrap--tight stack">
+        <span class="eyebrow">Cobertura</span>
+        <h2>Dónde llegamos hoy.</h2>
+        <p class="lede">Trabajamos en una zona acotada a propósito. Es la única forma de sostener tiempos de respuesta y de conocer los edificios y residenciales donde ya operamos.</p>
+        <ul class="zones">{zonas.map((z) => <li>{z}</li>)}</ul>
+      </div>
+    </section>
+
+    <!-- 10 · CÓMO EMPIEZA -->
+    <section class="band band--grey" id="como-empieza">
+      <div class="wrap stack stack--lg">
+        <div class="stack">
+          <span class="eyebrow">Cómo empieza</span>
+          <h2>Cuatro pasos, sin sorpresas.</h2>
+        </div>
+        <ol class="steps">
+          {pasos.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+        <p class="note">El cargo de la visita técnica {precios.cargoVisita ? `es de ${precios.cargoVisita} y ` : ""}se acredita a tu servicio si decidís contratarnos.</p>
+      </div>
+    </section>
+
+    <!-- 11 · PREGUNTAS -->
+    <section class="band" id="preguntas">
+      <div class="wrap stack stack--lg">
+        <div class="stack">
+          <span class="eyebrow">Preguntas</span>
+          <h2>Lo que todos preguntan primero.</h2>
+        </div>
+        <div class="faq">
+          {preguntas.map((q, i) => (
+            <details open={i === 0}>
+              <summary>{q.p}</summary>
+              <p>{q.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 · CIERRE -->
+    <section class="band band--grey">
+      <div class="wrap close stack stack--lg">
+        <h2>Contanos qué necesita tu casa.</h2>
+        <p class="lede">Escribinos por WhatsApp. Te respondemos el mismo día.</p>
+        <div class="btnrow">
+          <a class="btn btn--primary" href={ctas.cierre} target="_blank" rel="noopener">Agendar visita por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__in">
+      <div class="foot__col">
+        <span class="mark" style="color:var(--accent)"><OriMark height={34} label="ORI" /></span>
+        <span>Excelencia en cada servicio</span>
+      </div>
+      <div class="foot__col">
+        <span class="foot__lbl">Contacto</span>
+        <a href={wa()} target="_blank" rel="noopener">WhatsApp {contacto.whatsappVisible}</a>
+        <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+      </div>
+      <div class="foot__col">
+        <span class="foot__lbl">Cobertura</span>
+        <span>{zonasNum}</span>
+        {zonas.filter((z) => !z.startsWith("Zona")).map((z) => <span>{z}</span>)}
+      </div>
+      <div class="foot__col">
+        <span class="foot__lbl">Redes</span>
+        {contacto.instagram && <a href={contacto.instagram} target="_blank" rel="noopener">Instagram</a>}
+        {contacto.facebook && <a href={contacto.facebook} target="_blank" rel="noopener">Facebook</a>}
+        {mostrar.cantera && <a href="#cantera">Cantera ORI</a>}
+      </div>
+      <div class="foot__col">
+        <span class="foot__lbl">Grupo</span>
+        <span>Parte del ecosistema ORION</span>
+        <span>Powered by PXP Architecture &amp; Partners</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
